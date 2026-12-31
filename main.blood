@@ -1,0 +1,7 @@
+namespace vein
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let words = tokenize("Late payment, fee!")
+    let line = std.text.join(words, " | ")
+    std.sys.Stdio.write_out("$line\n")?
+}

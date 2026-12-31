@@ -1,0 +1,20 @@
+namespace vein
+
+/// Split text into lowercase words. Anything that isn't a letter or a digit ends a word.
+pub fn tokenize(text: str) -> Vec<str> {
+    let words: Vec<str> = []
+    let word = ""
+    for c in text.chars() {
+        if std.text.is_alphanumeric(c) {
+            word.push_char(std.text.lower_char(c))
+        } else if !word.is_empty() {
+            // Hand the finished word over and leave `word` empty for the next one.
+            words.push(std.mem.take(mut word))
+        }
+    }
+    // The text may end in the middle of a word.
+    if !word.is_empty() {
+        words.push(move word)
+    }
+    words
+}

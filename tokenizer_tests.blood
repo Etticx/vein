@@ -1,0 +1,26 @@
+namespace vein
+
+test "tokenize lowercases and drops punctuation" {
+    assert tokenize("Late payment, fee!") == ["late", "payment", "fee"]
+}
+
+test "tokenize keeps the last word" {
+    assert tokenize("loan interest rate") == ["loan", "interest", "rate"]
+}
+
+test "tokenize keeps numbers" {
+    assert tokenize("Section 14(b)") == ["section", "14", "b"]
+}
+
+test "tokenize handles spaces, tabs and new lines" {
+    assert tokenize("  late \n\t payment  ") == ["late", "payment"]
+}
+
+test "tokenize handles curly quotes and accents" {
+    assert tokenize("“Café” fee") == ["café", "fee"]
+}
+
+test "tokenize finds nothing in empty text" {
+    assert tokenize("").is_empty()
+    assert tokenize(" ,.!? ").is_empty()
+}
